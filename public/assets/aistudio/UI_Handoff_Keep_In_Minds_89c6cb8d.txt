@@ -1,0 +1,129 @@
+CLINIKINETICS — UI HANDOFF GUIDE ("KEEP-IN-MINDS" / DO NOT CHANGE)
+==================================================================
+
+This guide lists the backend contracts, pharmacological guardrails, and
+provenance rules that MUST remain intact while you redesign or style
+the frontend UI in src/.
+
+------------------------------------------------------------------
+1. LOCKED FILES & API CONTRACT (DO NOT MODIFY MATH OR DATA)
+------------------------------------------------------------------
+- Do NOT edit:
+  * server/drugsDb.ts
+  * server/pkEngine.ts
+  * server.ts
+  * backend/drugs_db.py
+  * backend/pk_engine.py
+  * backend/main.py
+  * src/types/pk.ts
+  * tests/
+
+- Only call the existing endpoints:
+  * GET  /api/drugs
+  * POST /api/simulate
+
+- Keep exact SimulationRequest payload field names and bounds:
+  * drug_id
+  * selected_strength_mg
+  * patient_weight_kg (30 to 200 kg)
+  * patient_age       (6 to 100 years)
+  * cyp_phenotype
+  * wake_time         (HH:MM 24h)
+  * bed_time          (HH:MM 24h)
+  * optimization_mode ("auto_calculate_optimal_dose" | "simulate_selected_strength")
+  * enable_monte_carlo (boolean)
+
+- Keep the startup educational / non-diagnostic disclaimer modal
+  (DisclaimerBanner + localStorage key "clinikinetics_disclaimer_ack_v1")
+  and the header "Clinical Disclaimer" trigger. Never present outputs
+  as medical advice, diagnoses, or prescriptions.
+
+------------------------------------------------------------------
+2. INPUT & METABOLIZER CONSTRAINTS (DrugSelector)
+------------------------------------------------------------------
+- ONLY allow the 4 verified CYP450 options (server.ts and FastAPI
+  reject anything else with HTTP 400):
+  1) CYP2C19 Normal
+  2) CYP2C19 Intermediate
+  3) CYP2C19 Poor
+  4) CYP2D6*2  --> MUST clearly note this applies to Sertraline only
+                   (-23.1% CL/F); all other drugs remain 1.00x.
+  * Do NOT re-add "CYP2C19 Ultra-rapid" (removed as unsourced).
+
+- Keep formulation splitting rules driven by metadata:
+  * Scored tablets (allow_half_tablet = true) permit 0.5x increments.
+  * ER / prodrug capsules (allow_half_tablet = false) require whole units.
+
+- Keep the inline Age Extrapolation notice whenever patient_age falls
+  outside study_min_age..study_max_age (or >= 18 for stimulants).
+
+- Keep the Monte Carlo toggle explanation clear:
+  * N = 100 virtual patients (Escitalopram uses verified Liu et al.
+    2022 Table 4 IIV variances; other drugs use +/-20-30% sensitivity
+    bands per Assignment Optional #2).
+
+------------------------------------------------------------------
+3. OUTPUT WORDING, THRESHOLDS & GUARDRAILS (ScheduleCard / ReferencePanel)
+------------------------------------------------------------------
+- NEVER relabel thresholds as "Toxic", "Toxicity", or "Overdose":
+  * Always render drug.alert_level_label directly:
+    - SSRIs (Sertraline, Escitalopram): "AGNP Laboratory Alert Level"
+    - Stimulants (MPH IR, MPH ER, LDX): "Upper Safety Ceiling (Optimizer Guardrail)"
+  * Keep status badges non-diagnostic:
+    - safe       -> "Within Reference Margin"
+    - elevated   -> "Above Target Ceiling" / "Above Target Reference"
+    - toxic_risk -> "Alert Level Exceeded" / "Exceeds Alert Level"
+
+- Always render data.warnings[] (in both plain-language and science views):
+  * Sertraline < 50 mg single-dose sub-proportionality note
+  * Age / Adult extrapolation notices
+  * Evening sleep timing notice
+  * CYP2D6*2 non-Sertraline 1.00x notice
+
+- Keep Tab 1 (Daily Schedule) jargon-free (no ng/mL or CL/F equations
+  in plain-English summaries). Keep Copy Schedule and Print Export.
+
+------------------------------------------------------------------
+4. CHART & STIMULANT RULES (PKChart)
+------------------------------------------------------------------
+- Simulation horizons come from drug.simulation_hours:
+  * SSRIs:      336 h (14 days, scored on Day 14)
+  * Stimulants:  96 h (4 days, scored on Day 4 waking hours)
+  * Do NOT shorten stimulants back to 48 h.
+
+- Keep stimulant target band labeled as:
+  "Daytime Design Target (AGNP Cmax IQR)" (NOT a steady-state trough range).
+
+- Keep stimulant dashed bedtime line labeled:
+  "Evening sleep guardrail (<cutoff> ng/mL)"
+
+- Lisdexamfetamine (LDX): prodrug_ng_ml is intentionally null (arbitrary
+  25 L divisor was removed). Only plot active d-amphetamine ng/mL.
+
+- MPH ER PD Overlay: If shown, keep it labeled:
+  "Illustrative C(t) Emax Index (Calibrated to Teuscher 2015 Cmax EC50)"
+  (Teuscher Table 2 models Cmax vs. Delta ADHD-RS-IV, not instantaneous C(t)).
+
+------------------------------------------------------------------
+5. PROVENANCE BADGES & CITATIONS (ReferencePanel)
+------------------------------------------------------------------
+- Keep all 3 EvidenceStatus badge mappings + the 3-part legend:
+  * "verified"             -> "Verified"
+  * "unverified_paywalled" -> "Unverified (Paywalled)"
+  * "assumption"           -> "Calibrated Assumption"
+
+- Keep conditional citation link buttons in References:
+  * Entries with pubmed_url + pmid show "Free PubMed Abstract (PMID ...)"
+  * DailyMed FDA entries have url WITHOUT pmid/doi -> render
+    "Free Public FDA Prescribing Information"
+  * Entries with pmc_url show "Free Full Text (PMC)"
+  * Entries with doi show "DOI: ..."
+
+------------------------------------------------------------------
+6. VERIFICATION COMMANDS BEFORE FINAL HANDOFF
+------------------------------------------------------------------
+Run these after completing UI changes:
+  1) npm run lint
+  2) npm run build
+  3) npx tsx tests/verify_pk.ts
+  4) python3 backend/test_pk_parity.py

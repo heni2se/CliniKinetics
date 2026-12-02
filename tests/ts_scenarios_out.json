@@ -1,0 +1,404 @@
+[
+  {
+    "request": {
+      "drug_id": "sertraline",
+      "selected_strength_mg": 50,
+      "patient_weight_kg": 60,
+      "wake_time": "07:00",
+      "bed_time": "23:00",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 125,
+      "doses_per_day": 1,
+      "regimen_label": "2.5 × 50 mg @ 07:00 AM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 200 mg/day per FDA Zoloft prescribing label.) achieved 100.0% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 119.79,
+      "cmin_ng_ml": 40.88,
+      "css_avg_ng_ml": 78.06,
+      "ttr_pct": 100,
+      "tmax_hours": 3,
+      "peak_effect_clock": "10:00 AM",
+      "half_life_hours": 12.73,
+      "bedtime_concentration_ng_ml": null,
+      "sleep_cutoff_met": null,
+      "analytical_target_dose_mg": 126.7
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 119.79,
+      "therapeutic_max_ng_ml": 150,
+      "toxicity_threshold_ng_ml": 300,
+      "alert_level_label": "AGNP Laboratory Alert Level",
+      "safety_margin_ratio": 2.5,
+      "headroom_ng_ml": 180.21,
+      "risk_summary": "AGNP Laboratory Alert Level (> 300 ng/mL, Hiemke et al., 2018): concentrations at or above this supratherapeutic threshold prompt clinical TDM review for increased serotonergic adverse effects (agitation, tremor, diaphoresis, GI distress)."
+    },
+    "warnings": [],
+    "last_c": 40.875
+  },
+  {
+    "request": {
+      "drug_id": "sertraline",
+      "selected_strength_mg": 50,
+      "patient_weight_kg": 70,
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 125,
+      "doses_per_day": 1,
+      "regimen_label": "2.5 × 50 mg @ 07:30 AM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 200 mg/day per FDA Zoloft prescribing label.) achieved 100.0% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 113.45,
+      "cmin_ng_ml": 45.27,
+      "css_avg_ng_ml": 78.16,
+      "ttr_pct": 100,
+      "tmax_hours": 3,
+      "peak_effect_clock": "10:30 AM",
+      "half_life_hours": 14.85,
+      "bedtime_concentration_ng_ml": null,
+      "sleep_cutoff_met": null,
+      "analytical_target_dose_mg": 126.7
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 113.45,
+      "therapeutic_max_ng_ml": 150,
+      "toxicity_threshold_ng_ml": 300,
+      "alert_level_label": "AGNP Laboratory Alert Level",
+      "safety_margin_ratio": 2.64,
+      "headroom_ng_ml": 186.55,
+      "risk_summary": "AGNP Laboratory Alert Level (> 300 ng/mL, Hiemke et al., 2018): concentrations at or above this supratherapeutic threshold prompt clinical TDM review for increased serotonergic adverse effects (agitation, tremor, diaphoresis, GI distress)."
+    },
+    "warnings": [],
+    "last_c": 45.27
+  },
+  {
+    "request": {
+      "drug_id": "sertraline",
+      "selected_strength_mg": 25,
+      "patient_weight_kg": 55,
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "optimization_mode": "simulate_selected_strength"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 25,
+      "doses_per_day": 1,
+      "regimen_label": "1 × 25 mg @ 07:30 AM",
+      "optimization_rationale": "Simulated user-selected 25 mg strength (77.6% Time in Target Range)."
+    },
+    "metrics": {
+      "cmax_ng_ml": 24.78,
+      "cmin_ng_ml": 7.65,
+      "css_avg_ng_ml": 15.6,
+      "ttr_pct": 77.6,
+      "tmax_hours": 3,
+      "peak_effect_clock": "10:30 AM",
+      "half_life_hours": 11.67,
+      "bedtime_concentration_ng_ml": null,
+      "sleep_cutoff_met": null,
+      "analytical_target_dose_mg": 126.7
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 24.78,
+      "therapeutic_max_ng_ml": 150,
+      "toxicity_threshold_ng_ml": 300,
+      "alert_level_label": "AGNP Laboratory Alert Level",
+      "safety_margin_ratio": 12.11,
+      "headroom_ng_ml": 275.22,
+      "risk_summary": "AGNP Laboratory Alert Level (> 300 ng/mL, Hiemke et al., 2018): concentrations at or above this supratherapeutic threshold prompt clinical TDM review for increased serotonergic adverse effects (agitation, tremor, diaphoresis, GI distress)."
+    },
+    "warnings": [
+      "Sub-Proportional Bioavailability Note: Single oral dose (25 mg) is below 50 mg; Alhadab & Brundage (2020, PMID 32430638) reported sub-proportional bioavailability after single oral doses < 50 mg (PK is linear >= 50 mg)."
+    ],
+    "last_c": 7.65
+  },
+  {
+    "request": {
+      "drug_id": "sertraline",
+      "selected_strength_mg": 100,
+      "patient_weight_kg": 120,
+      "wake_time": "08:00",
+      "bed_time": "23:30",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 125,
+      "doses_per_day": 1,
+      "regimen_label": "2.5 × 50 mg @ 08:00 AM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 200 mg/day per FDA Zoloft prescribing label.) achieved 100.0% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 98.25,
+      "cmin_ng_ml": 57.75,
+      "css_avg_ng_ml": 78.44,
+      "ttr_pct": 100,
+      "tmax_hours": 3.5,
+      "peak_effect_clock": "11:30 AM",
+      "half_life_hours": 25.46,
+      "bedtime_concentration_ng_ml": null,
+      "sleep_cutoff_met": null,
+      "analytical_target_dose_mg": 126.7
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 98.25,
+      "therapeutic_max_ng_ml": 150,
+      "toxicity_threshold_ng_ml": 300,
+      "alert_level_label": "AGNP Laboratory Alert Level",
+      "safety_margin_ratio": 3.05,
+      "headroom_ng_ml": 201.75,
+      "risk_summary": "AGNP Laboratory Alert Level (> 300 ng/mL, Hiemke et al., 2018): concentrations at or above this supratherapeutic threshold prompt clinical TDM review for increased serotonergic adverse effects (agitation, tremor, diaphoresis, GI distress)."
+    },
+    "warnings": [],
+    "last_c": 57.752
+  },
+  {
+    "request": {
+      "drug_id": "methylphenidate_ir",
+      "selected_strength_mg": 10,
+      "patient_weight_kg": 60,
+      "wake_time": "07:00",
+      "bed_time": "23:00",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 37.5,
+      "doses_per_day": 3,
+      "regimen_label": "2.5 × 5 mg @ 07:00 AM + 2.5 × 5 mg @ 11:00 AM + 2.5 × 5 mg @ 03:00 PM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 20 mg/dose and <= 60 mg/day per FDA Ritalin prescribing label.) achieved 41.5% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 11.36,
+      "cmin_ng_ml": 0.19,
+      "css_avg_ng_ml": 6.64,
+      "ttr_pct": 41.5,
+      "tmax_hours": 9,
+      "peak_effect_clock": "04:00 PM",
+      "half_life_hours": 2.4,
+      "bedtime_concentration_ng_ml": 1.9,
+      "sleep_cutoff_met": true,
+      "analytical_target_dose_mg": 39.6
+    },
+    "toxicity_analysis": {
+      "status": "elevated",
+      "predicted_cmax_ng_ml": 11.36,
+      "therapeutic_max_ng_ml": 11.3,
+      "toxicity_threshold_ng_ml": 30,
+      "alert_level_label": "Upper Safety Ceiling (Optimizer Guardrail)",
+      "safety_margin_ratio": 2.64,
+      "headroom_ng_ml": 18.64,
+      "risk_summary": "Upper Safety Ceiling (> 30 ng/mL, Modeling Assumption): penalized in the optimizer to limit sympathetic overstimulation (tachycardia, elevated blood pressure, agitation, insomnia)."
+    },
+    "warnings": [],
+    "last_c": 0.188
+  },
+  {
+    "request": {
+      "drug_id": "methylphenidate_ir",
+      "selected_strength_mg": 10,
+      "patient_weight_kg": 70,
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 45,
+      "doses_per_day": 3,
+      "regimen_label": "3 × 5 mg @ 07:30 AM + 3 × 5 mg @ 11:30 AM + 3 × 5 mg @ 03:30 PM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 20 mg/dose and <= 60 mg/day per FDA Ritalin prescribing label.) achieved 45.9% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 11.98,
+      "cmin_ng_ml": 0.23,
+      "css_avg_ng_ml": 7.37,
+      "ttr_pct": 45.9,
+      "tmax_hours": 9,
+      "peak_effect_clock": "04:30 PM",
+      "half_life_hours": 2.49,
+      "bedtime_concentration_ng_ml": 2.84,
+      "sleep_cutoff_met": true,
+      "analytical_target_dose_mg": 41.1
+    },
+    "toxicity_analysis": {
+      "status": "elevated",
+      "predicted_cmax_ng_ml": 11.98,
+      "therapeutic_max_ng_ml": 11.3,
+      "toxicity_threshold_ng_ml": 30,
+      "alert_level_label": "Upper Safety Ceiling (Optimizer Guardrail)",
+      "safety_margin_ratio": 2.5,
+      "headroom_ng_ml": 18.02,
+      "risk_summary": "Upper Safety Ceiling (> 30 ng/mL, Modeling Assumption): penalized in the optimizer to limit sympathetic overstimulation (tachycardia, elevated blood pressure, agitation, insomnia)."
+    },
+    "warnings": [],
+    "last_c": 0.232
+  },
+  {
+    "request": {
+      "drug_id": "methylphenidate_ir",
+      "selected_strength_mg": 5,
+      "patient_weight_kg": 38,
+      "wake_time": "07:00",
+      "bed_time": "21:00",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 30,
+      "doses_per_day": 3,
+      "regimen_label": "1 × 10 mg @ 07:00 AM + 1 × 10 mg @ 11:00 AM + 1 × 10 mg @ 03:00 PM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 20 mg/dose and <= 60 mg/day per FDA Ritalin prescribing label.) achieved 40.4% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 13.28,
+      "cmin_ng_ml": 0.13,
+      "css_avg_ng_ml": 8.3,
+      "ttr_pct": 40.4,
+      "tmax_hours": 9,
+      "peak_effect_clock": "04:00 PM",
+      "half_life_hours": 2.14,
+      "bedtime_concentration_ng_ml": 3.41,
+      "sleep_cutoff_met": true,
+      "analytical_target_dose_mg": 23.8
+    },
+    "toxicity_analysis": {
+      "status": "elevated",
+      "predicted_cmax_ng_ml": 13.28,
+      "therapeutic_max_ng_ml": 11.3,
+      "toxicity_threshold_ng_ml": 30,
+      "alert_level_label": "Upper Safety Ceiling (Optimizer Guardrail)",
+      "safety_margin_ratio": 2.26,
+      "headroom_ng_ml": 16.72,
+      "risk_summary": "Upper Safety Ceiling (> 30 ng/mL, Modeling Assumption): penalized in the optimizer to limit sympathetic overstimulation (tachycardia, elevated blood pressure, agitation, insomnia)."
+    },
+    "warnings": [],
+    "last_c": 0.133
+  },
+  {
+    "request": {
+      "drug_id": "methylphenidate_ir",
+      "selected_strength_mg": 20,
+      "patient_weight_kg": 90,
+      "wake_time": "06:30",
+      "bed_time": "22:00",
+      "optimization_mode": "simulate_selected_strength"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 60,
+      "doses_per_day": 3,
+      "regimen_label": "1 × 20 mg @ 06:30 AM + 1 × 20 mg @ 10:30 AM + 1 × 20 mg @ 02:30 PM",
+      "optimization_rationale": "Simulated user-selected 20 mg strength (44.4% Time in Target Range)."
+    },
+    "metrics": {
+      "cmax_ng_ml": 12.95,
+      "cmin_ng_ml": 0.32,
+      "css_avg_ng_ml": 7.9,
+      "ttr_pct": 44.4,
+      "tmax_hours": 9,
+      "peak_effect_clock": "03:30 PM",
+      "half_life_hours": 2.65,
+      "bedtime_concentration_ng_ml": 2.95,
+      "sleep_cutoff_met": true,
+      "analytical_target_dose_mg": 51.7
+    },
+    "toxicity_analysis": {
+      "status": "elevated",
+      "predicted_cmax_ng_ml": 12.95,
+      "therapeutic_max_ng_ml": 11.3,
+      "toxicity_threshold_ng_ml": 30,
+      "alert_level_label": "Upper Safety Ceiling (Optimizer Guardrail)",
+      "safety_margin_ratio": 2.32,
+      "headroom_ng_ml": 17.05,
+      "risk_summary": "Upper Safety Ceiling (> 30 ng/mL, Modeling Assumption): penalized in the optimizer to limit sympathetic overstimulation (tachycardia, elevated blood pressure, agitation, insomnia)."
+    },
+    "warnings": [],
+    "last_c": 0.32
+  },
+  {
+    "request": {
+      "drug_id": "methylphenidate_ir",
+      "selected_strength_mg": 10,
+      "patient_weight_kg": 180,
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 60,
+      "doses_per_day": 3,
+      "regimen_label": "1 × 20 mg @ 07:30 AM + 1 × 20 mg @ 11:30 AM + 1 × 20 mg @ 03:30 PM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 20 mg/dose and <= 60 mg/day per FDA Ritalin prescribing label.) achieved 3.3% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 7.26,
+      "cmin_ng_ml": 0.33,
+      "css_avg_ng_ml": 4.65,
+      "ttr_pct": 3.3,
+      "tmax_hours": 9.25,
+      "peak_effect_clock": "04:45 PM",
+      "half_life_hours": 3.16,
+      "bedtime_concentration_ng_ml": 2.35,
+      "sleep_cutoff_met": true,
+      "analytical_target_dose_mg": 83.4
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 7.26,
+      "therapeutic_max_ng_ml": 11.3,
+      "toxicity_threshold_ng_ml": 30,
+      "alert_level_label": "Upper Safety Ceiling (Optimizer Guardrail)",
+      "safety_margin_ratio": 4.13,
+      "headroom_ng_ml": 22.74,
+      "risk_summary": "Upper Safety Ceiling (> 30 ng/mL, Modeling Assumption): penalized in the optimizer to limit sympathetic overstimulation (tachycardia, elevated blood pressure, agitation, insomnia)."
+    },
+    "warnings": [],
+    "last_c": 0.325
+  },
+  {
+    "request": {
+      "drug_id": "sertraline",
+      "selected_strength_mg": 50,
+      "patient_weight_kg": 180,
+      "wake_time": "07:30",
+      "bed_time": "22:30",
+      "optimization_mode": "auto_calculate_optimal_dose"
+    },
+    "regimen": {
+      "total_daily_dose_mg": 125,
+      "doses_per_day": 1,
+      "regimen_label": "2.5 × 50 mg @ 07:30 AM",
+      "optimization_rationale": "Discrete scored-tablet (0.5×) optimization (Auto-mode capped at <= 200 mg/day per FDA Zoloft prescribing label.) achieved 100.0% Time in Target Range."
+    },
+    "metrics": {
+      "cmax_ng_ml": 91.37,
+      "cmin_ng_ml": 64.11,
+      "css_avg_ng_ml": 78.41,
+      "ttr_pct": 100,
+      "tmax_hours": 3.5,
+      "peak_effect_clock": "11:00 AM",
+      "half_life_hours": 38.19,
+      "bedtime_concentration_ng_ml": null,
+      "sleep_cutoff_met": null,
+      "analytical_target_dose_mg": 126.7
+    },
+    "toxicity_analysis": {
+      "status": "safe",
+      "predicted_cmax_ng_ml": 91.37,
+      "therapeutic_max_ng_ml": 150,
+      "toxicity_threshold_ng_ml": 300,
+      "alert_level_label": "AGNP Laboratory Alert Level",
+      "safety_margin_ratio": 3.28,
+      "headroom_ng_ml": 208.63,
+      "risk_summary": "AGNP Laboratory Alert Level (> 300 ng/mL, Hiemke et al., 2018): concentrations at or above this supratherapeutic threshold prompt clinical TDM review for increased serotonergic adverse effects (agitation, tremor, diaphoresis, GI distress)."
+    },
+    "warnings": [],
+    "last_c": 64.19
+  }
+]

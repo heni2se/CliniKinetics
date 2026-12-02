@@ -1,0 +1,8 @@
+{
+  "name": "Final Fr CliniKinetics — PK/PD Dosage Modeling \u0026 Schedule Optimization",
+  "description": "Computational Population Pharmacokinetic (PopPK) ODE modeling, therapeutic window targeting, discrete tablet/capsule optimization, and Monte Carlo variance analysis for antidepressants and stimulants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
